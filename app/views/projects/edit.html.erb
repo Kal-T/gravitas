@@ -1,0 +1,9 @@
+<div class="mb-8">
+  <div class="mb-4">
+    <%= link_to "← Back to Project", @project, class: "text-sm font-medium text-gray-500 hover:text-gray-900 transition-colors" %>
+  </div>
+  <h1 class="text-3xl font-bold tracking-tight text-gray-900">Edit Project</h1>
+  <p class="text-gray-500 mt-2">Update the details for <%= @project.name %>.</p>
+</div>
+
+<%= render "form", project: @project %>

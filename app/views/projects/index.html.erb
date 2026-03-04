@@ -1,0 +1,28 @@
+<div class="flex justify-between items-center mb-8">
+  <h1 class="text-3xl font-bold tracking-tight text-gray-900">Projects</h1>
+  <%= link_to "New Project", new_project_path, class: "bg-gray-900 text-white hover:bg-gray-800 font-medium px-4 py-2 rounded-md transition-colors shadow-sm text-sm" %>
+</div>
+
+<div id="projects" class="space-y-4">
+  <% if @projects.any? %>
+    <% @projects.each do |project| %>
+      <%= link_to project, class: "block group border border-gray-200 rounded-lg p-5 bg-white hover:border-gray-300 hover:shadow-sm transition-all" do %>
+        <div class="flex items-start justify-between">
+          <div>
+            <h2 class="text-lg font-semibold text-gray-900 group-hover:text-blue-600 transition-colors"><%= project.name %></h2>
+            <% if project.description.present? %>
+              <p class="text-gray-500 mt-1 text-sm line-clamp-2"><%= project.description %></p>
+            <% end %>
+          </div>
+          <div class="text-sm font-medium text-gray-400">
+            <%= project.issues.count %> issues
+          </div>
+        </div>
+      <% end %>
+    <% end %>
+  <% else %>
+    <div class="text-center py-12 border border-dashed border-gray-300 rounded-lg text-gray-500">
+      <p>No projects created yet.</p>
+    </div>
+  <% end %>
+</div>

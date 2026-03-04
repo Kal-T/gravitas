@@ -1,0 +1,5 @@
+<%= turbo_stream.prepend "issues", partial: "issues/issue", locals: { issue: @issue } %>
+<%= turbo_stream.update "new_issue", "" %>
+<%= turbo_stream.prepend "notice" do %>
+  <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-lg inline-block text-sm" id="notice">Issue was successfully created.</p>
+<% end %>
